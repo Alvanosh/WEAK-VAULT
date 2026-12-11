@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: weak-vault
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: FLAG
+        sync: false
+      - key: AES_DECOY_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /tmp/weak-vault.db
